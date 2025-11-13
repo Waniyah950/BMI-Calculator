@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link href="./output.css" rel="stylesheet" />
+    <title>Matrix Units</title>
+  </head>
+  <body class="bg-gray-900 h-screen">
+    <main>
+      <section class="flex flex-col items-center justify-center gap-2">
+        <div
+          id="Matrix"
+          class="flex flex-col justify-center gap-5 border-2 bg-black text-white min-w-full md:min-w-1/3 mx-10 px-5 h-auto py-5 rounded-lg shadow-md shadow-white tracking-wider transition-transform duration-500 hover:scale-105"
+        >
+          <div class="grid grid-cols-2 mx-auto gap-5 font-medium">
+            <a href="./index.html">In Matrix Units</a>
+            <a href="./US_Unit.html">In US Units</a>
+          </div>
+
+          <h1 class="text-3xl font-extrabold text-center">BMI Calculator</h1>
+
+          <label class="text-2xl font-bold mx-auto italic font-serif">
+            Age:
+          </label>
+          <input
+            type="number"
+            placeholder="Enter Age from 2-120"
+            id="Age"
+            class="text-center py-2.5 px-4 mx-auto w-56 outline-1 rounded-md"
+          />
+
+          <label class="text-2xl font-bold mx-auto italic font-serif">
+            Weight:
+          </label>
+          <input
+            type="number"
+            placeholder="Weight in kg"
+            id="Weight"
+            class="text-center py-2.5 px-4 mx-auto w-56 outline-1 rounded-md"
+          />
+
+          <label class="text-2xl font-bold mx-auto italic font-serif">
+            Height:
+          </label>
+          <input
+            type="number"
+            placeholder="Height in cm"
+            id="Height"
+            class="text-center py-2.5 px-4 mx-auto w-56 outline-1 rounded-md"
+          />
+
+          <button
+            id="Result"
+            class="py-3 px-8 mx-auto my-4 bg-green-800 font-semibold text-black border-green-800 border-2 shadow-sm shadow-white rounded-md hover:bg-white hover:border-white transition-colors duration-500"
+          >
+            Calculate
+          </button>
+          <h1
+            id="Front"
+            class="text-3xl font-extrabold text-center tracking-wider font-sans"
+          >
+            Result:
+          </h1>
+
+          <h2 class="text-2xl font-bold text-center tracking-wider"></h2>
+        </div>
+      </section>
+    </main>
+
+    <script>
+      document.querySelector("#Result").addEventListener("click", (e) => {
+        let Weight = parseFloat(document.querySelector("#Weight").value);
+        let Height = parseFloat(document.querySelector("#Height").value);
+        let Age = parseFloat(document.querySelector("#Age").value);
+        let HeightinMeters = Height / 100;
+        let Result = Weight / (HeightinMeters * HeightinMeters);
+        let category = "";
+
+        if (Result < 18.5) {
+          category = `Underweight`;
+        } else if (Result < 25) {
+          category = `Normal Weight`;
+        } else if (Result < 30) {
+          category = `Overweight`;
+        } else {
+          category = `Obesity`;
+        }
+
+        if (Weight && Height && Age < 120) {
+          document.querySelector(
+            "h2"
+          ).innerHTML = `Your BMI is: ${Result.toFixed(1)} <br> ${category}`;
+        } else {
+          document.querySelector(
+            "h2"
+          ).innerText = `Error: Missing Required Numbers in Feilds`;
+        }
+      });
+    </script>
+  </body>
+</html>

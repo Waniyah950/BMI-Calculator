@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link href="./output.css" rel="stylesheet" />
+    <title>US Units</title>
+  </head>
+  <body class="bg-gray-900 h-screen">
+    <main>
+      <section class="flex flex-col items-center justify-center gap-2">
+        <div
+          id="US"
+          class="flex flex-col justify-center gap-5 border-2 bg-black text-white min-w-full md:min-w-1/3 mx-10 px-5 h-auto py-5 rounded-lg shadow-md shadow-white tracking-wider transition-transform duration-500 hover:scale-105"
+        >
+          <div class="grid grid-cols-2 mx-auto gap-8 font-medium">
+            <a href="./index.html">In Matrix Units</a>
+            <a href="./US_Unit.html">In US Units</a>
+          </div>
+
+          <h1 class="text-3xl font-extrabold text-center">BMI Calculator</h1>
+
+          <label class="text-2xl font-bold mx-auto italic font-serif">
+            Age:
+          </label>
+          <input
+            type="number"
+            placeholder="Enter Age from 2-120"
+            id="Age"
+            class="py-2.5 px-4 mx-auto w-56 outline-1 rounded-md"
+          />
+
+          <label class="text-2xl font-bold mx-auto italic font-serif">
+            Weight:
+          </label>
+          <input
+            type="number"
+            placeholder="Weight in pounds"
+            id="Pounds"
+            class="py-2.5 px-4 mx-auto w-56 outline-1 rounded-md"
+          />
+
+          <label class="text-2xl font-bold mx-auto italic font-serif">
+            Height:
+          </label>
+
+          <div class="flex mx-auto gap-8">
+            <input
+              type="number"
+              placeholder="In Feet"
+              id="Feet"
+              class="py-2.5 px-4 w-28 outline-1 rounded-md"
+            />
+            <input
+              type="number"
+              placeholder="In Inches"
+              id="Inches"
+              class="py-2.5 px-4 w-28 outline-1 rounded-md"
+            />
+          </div>
+
+          <button
+            id="Result"
+            class="py-3 px-8 mx-auto my-4 bg-green-800 font-semibold text-black border-green-800 border-2 shadow-sm shadow-white rounded-md hover:bg-white hover:border-white transition-colors duration-500"
+          >
+            Calculate
+          </button>
+
+          <h1
+            id="Front"
+            class="text-3xl font-extrabold text-center tracking-wider font-sans"
+          >
+            Result:
+          </h1>
+
+          <h2 class="text-2xl font-bold text-center tracking-wider"></h2>
+        </div>
+      </section>
+    </main>
+
+    <script>
+      document.querySelector("#Result").addEventListener("click", (e) => {
+        let Weight = parseFloat(document.querySelector("#Pounds").value);
+        let Feet = parseFloat(document.querySelector("#Feet").value);
+        let Inches = parseFloat(document.querySelector("#Inches").value);
+        let Age = parseFloat(document.querySelector("#Age").value);
+        let HeightinInches = Feet * 12 + Inches;
+        let WeightinPounds = Weight * 703;
+        let Result = WeightinPounds / (HeightinInches * HeightinInches);
+        let category = "";
+
+        if (Result < 18.5) {
+          category = `Underweight`;
+        } else if (Result < 25) {
+          category = `Normal Weight`;
+        } else if (Result < 30) {
+          category = `Overweight`;
+        } else {
+          category = `Obesity`;
+        }
+
+        if (WeightinPounds && HeightinInches && Age < 120) {
+          document.querySelector(
+            "h2"
+          ).innerHTML = `Your BMI is: ${Result.toFixed(1)} <br> ${category}`;
+        } else {
+          document.querySelector(
+            "h2"
+          ).innerHTML = `Error: <br> Missing Required <br> Numbers in Feilds`;
+        }
+      });
+    </script>
+  </body>
+</html>
